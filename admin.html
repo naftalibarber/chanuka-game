@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ניהול משחק החנוכה</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the host's back office, calm and clear
+   IDEA: a family ledger for the holiday, one year per page
+   PICTURE: the survey answers as bars, the players as a ruled table
+   COLOUR/TYPE: same cobalt and gold as the game; Suez One + Rubik
+   LAYOUT: top bar with year picker, tiles, then results, blessings, players, question editor */
+:root{--bg:#f6f5f1;--ink:#141a3a;--mut:#596084;--card:#fff;--line:#e2e0d8;--night:#1a2f8a;--gold:#ffb21e;--soft:#eef1fc;--bad:#c93b3b}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1029;--ink:#eef0fa;--mut:#a3abd0;--card:#121a40;--line:#263066;--soft:#1a2453;--bad:#ff8080}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Suez One",Rubik,serif;font-weight:400;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.bar{background:linear-gradient(180deg,#0c1650,var(--night));color:#fff;padding:18px max(4vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar h1{font-size:clamp(24px,4vw,32px)}
+.bar a{color:#fff}
+select,input,textarea{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.bar select{background:#fff;color:#141a3a}
+main{max-width:1100px;margin:auto;padding:24px max(4vw,14px) 60px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.sec h2{font-size:24px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tile b{display:block;font-family:"Suez One",serif;font-size:34px;font-weight:400;line-height:1.1;color:var(--night)}
+@media(prefers-color-scheme:dark){.tile b{color:var(--gold)}}
+.tile span{color:var(--mut);font-size:14px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.btn.p{background:var(--night);border-color:var(--night);color:#fff;font-weight:700}
+.btn.x{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.qh{font-weight:700;margin:0 0 8px}
+.hb{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.hb .t{height:14px;background:var(--soft);border-radius:9px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.hb b{text-align:left}
+.txt{margin:0;padding:0;list-style:none}.txt li{padding:8px 0;border-bottom:1px solid var(--line)}.txt small{color:var(--mut)}
+.bless{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.bless blockquote{margin:0;background:var(--soft);border-radius:14px;padding:14px 16px;white-space:pre-wrap}
+.bless cite{display:block;margin-top:8px;font-style:normal;color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500}
+td.n{text-align:left;white-space:nowrap}
+details summary{cursor:pointer;color:var(--mut)}
+.ed{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) 9em auto;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ed input.o{grid-column:1/-1}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.login{max-width:420px;margin:60px auto}
+.login input{width:100%;margin:10px 0}
+.mut{color:var(--mut)}.err{color:var(--bad);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}.ed{grid-template-columns:1fr}}
+</style>
+<div class="bar"><h1>ניהול משחק החנוכה</h1><div id="ctl"></div></div>
+<main id="app"></main>
+<script>
+{
+var API=/github\.io$/.test(location.hostname)?"https://hanukkah.naftalibarber.workers.dev":"";
+var app=document.getElementById("app"),ctl=document.getElementById("ctl"),key="",D=null;
+try{key=localStorage.getItem("hk")||""}catch(e){}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function api(p,o){o=o||{};o.headers={"x-key":key,"content-type":"application/json"};return fetch(API+p,o).then(function(r){if(r.status===401)throw new Error("auth");if(!r.ok)throw new Error("net");return r.json()})}
+function login(msg){
+  ctl.innerHTML="";
+  app.innerHTML='<section class="sec login"><h2>כניסה</h2><p class="mut">הקוד שקיבלת כשהמשחק הוקם.</p><form id="lf"><input id="k" type="password" autocomplete="current-password" aria-label="קוד ניהול"><button class="btn p" style="width:100%">כניסה</button></form><p class="err">'+(msg||"")+'</p></section>';
+  document.getElementById("lf").addEventListener("submit",function(e){e.preventDefault();key=document.getElementById("k").value.trim();load()});
+}
+function load(s){
+  api("/api/admin/data"+(s?"?season="+s:"")).then(function(d){D=d;try{localStorage.setItem("hk",key)}catch(e){}render()})
+  .catch(function(e){if(e.message==="auth")login(key?"הקוד לא נכון":"");else app.innerHTML='<p class="err">שגיאת רשת, נסו לרענן.</p>'});
+}
+function J(x){try{return JSON.parse(x||"{}")}catch(e){return{}}}
+function fmt(t){try{return new Date(t).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
+function render(){
+  ctl.innerHTML='<label class="mut" style="color:#fff;margin-inline-end:8px" for="ss">שנה</label><select id="ss">'+D.seasons.map(function(s){return'<option'+(s===D.season?" selected":"")+'>'+s+'</option>'}).join("")+'</select> <a href="./" target="_blank" style="margin-inline-start:10px">למשחק</a>';
+  document.getElementById("ss").addEventListener("change",function(e){load(e.target.value)});
+  var S=D.subs,n=S.length,avg=n?Math.round(S.reduce(function(a,x){return a+x.score},0)/n):0,top=S[0];
+  var bl=S.filter(function(x){return x.blessing});
+  var h='<div class="tiles"><div class="tile"><b>'+n+'</b><span>שחקנים ב-'+D.season+'</span></div><div class="tile"><b>'+avg+'</b><span>ממוצע נקודות</span></div><div class="tile"><b>'+(top?esc(top.name):"—")+'</b><span>'+(top?"במקום הראשון, "+top.score+" נקודות":"עוד אין מוביל")+'</span></div><div class="tile"><b>'+bl.length+'</b><span>ברכות</span></div></div>';
+  h+='<section class="sec"><h2>מה המשפחה ענתה</h2>'+(n?'<div class="grid2">'+D.survey.map(function(q){return'<div>'+res(q)+'</div>'}).join("")+'</div>':'<p class="mut">עוד אף אחד לא שיחק השנה. שלחו את הקישור למשפחה: <b>'+esc(location.origin)+'/</b></p>')+'</section>';
+  if(bl.length)h+='<section class="sec"><h2>ברכות לחג</h2><div class="bless">'+bl.map(function(x){return'<blockquote>'+esc(x.blessing)+'<cite>'+esc(x.name)+(x.branch?" · "+esc(x.branch):"")+'</cite></blockquote>'}).join("")+'</div></section>';
+  h+='<section class="sec"><h2>השחקנים</h2>'+(n?'<table class="stack"><thead><tr><th>#</th><th>שם</th><th>צד</th><th>נכונות</th><th>סביבון</th><th>נקודות</th><th>מתי</th><th></th></tr></thead><tbody>'+S.map(function(x,i){
+    return'<tr><td>'+(i+1)+'</td><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.branch)+'</td><td class="n">'+x.trivia+'/36</td><td class="n">'+x.dreidel+'</td><td class="n"><b>'+x.score+'</b></td><td>'+fmt(x.created_at)+'</td><td><button class="btn x" data-del="'+x.id+'">מחיקה</button></td></tr>'}).join("")+'</tbody></table>':'<p class="mut">אין עדיין.</p>')+
+  '<div class="tools"><button class="btn" id="csv">הורדה לאקסל (CSV)</button></div></section>';
+  h+='<section class="sec"><h2>שאלות המשפחה ל-'+D.season+'</h2><p class="mut">מה ששומרים כאן יופיע לכל מי שמשחק מעכשיו. בשנה חדשה השאלות של השנה הקודמת עוברות אוטומטית.</p><div id="eds"></div><div class="tools"><button class="btn" id="add">הוספת שאלה</button><button class="btn p" id="sv">שמירת השאלות</button><span id="svm" class="mut" aria-live="polite"></span></div></section>';
+  app.innerHTML=h;
+  app.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){
+    var x=S.find(function(y){return String(y.id)===b.dataset.del});if(!confirm("למחוק את "+x.name+"? אי אפשר לשחזר."))return;
+    api("/api/admin/sub?id="+b.dataset.del,{method:"DELETE"}).then(function(){load(D.season)})})});
+  document.getElementById("csv").addEventListener("click",csv);
+  Q=D.survey.map(function(q){return{id:q.id,type:q.type,text:q.text,options:(q.options||[]).join(", ")}});eds();
+  document.getElementById("add").addEventListener("click",function(){Q.push({id:"q"+Date.now().toString(36),type:"choice",text:"",options:""});eds()});
+  document.getElementById("sv").addEventListener("click",function(){
+    var m=document.getElementById("svm");m.textContent="שומר...";
+    api("/api/admin/survey",{method:"PUT",body:JSON.stringify({season:D.season,survey:Q.map(function(q){return{id:q.id,type:q.type,text:q.text,options:q.options.split(",").map(function(o){return o.trim()}).filter(Boolean)}})})})
+    .then(function(r){D.survey=r.survey;m.textContent="נשמר ✓"}).catch(function(){m.textContent="השמירה נכשלה"})});
+}
+var Q=[];
+function eds(){
+  var el=document.getElementById("eds");
+  el.innerHTML=Q.map(function(q,i){return'<div class="ed"><input data-i="'+i+'" data-f="text" value="'+esc(q.text)+'" placeholder="נוסח השאלה" aria-label="נוסח השאלה"><select data-i="'+i+'" data-f="type" aria-label="סוג"><option value="choice"'+(q.type==="choice"?" selected":"")+'>בחירה</option><option value="number"'+(q.type==="number"?" selected":"")+'>מספר</option><option value="text"'+(q.type==="text"?" selected":"")+'>טקסט חופשי</option></select><button class="btn x" data-rm="'+i+'">הסרה</button>'+
+    (q.type==="choice"?'<input class="o" data-i="'+i+'" data-f="options" value="'+esc(q.options)+'" placeholder="אפשרויות, מופרדות בפסיק" aria-label="אפשרויות">':'')+'</div>'}).join("")||'<p class="mut">אין שאלות. המשחק ידלג על השלב הזה.</p>';
+  el.querySelectorAll("[data-f]").forEach(function(x){x.addEventListener(x.tagName==="SELECT"?"change":"input",function(){Q[+x.dataset.i][x.dataset.f]=x.value;if(x.tagName==="SELECT")eds()})});
+  el.querySelectorAll("[data-rm]").forEach(function(b){b.addEventListener("click",function(){Q.splice(+b.dataset.rm,1);eds()})});
+}
+function res(q){
+  var vals=D.subs.map(function(x){return{v:J(x.survey)[q.id],x:x}}).filter(function(o){return o.v!=null&&o.v!==""});
+  var h='<p class="qh">'+esc(q.text)+' <span class="mut" style="font-weight:400">('+vals.length+' ענו)</span></p>';
+  if(!vals.length)return h+'<p class="mut">אין תשובות</p>';
+  if(q.type==="choice"){var c={};(q.options||[]).forEach(function(o){c[o]=0});vals.forEach(function(o){c[o.v]=(c[o.v]||0)+1});
+    var mx=Math.max.apply(null,Object.keys(c).map(function(k){return c[k]}))||1;
+    return h+Object.keys(c).map(function(k){return'<div class="hb"><span>'+esc(k)+'</span><span class="t"><i style="width:'+(c[k]/mx*100)+'%"></i></span><b>'+c[k]+'</b></div>'}).join("")}
+  if(q.type==="number"){var ns=vals.map(function(o){return Number(o.v)}).filter(function(v){return isFinite(v)});var s=ns.reduce(function(a,b){return a+b},0);
+    return h+'<div class="hb"><span>ממוצע</span><span></span><b>'+(ns.length?Math.round(s/ns.length*10)/10:"—")+'</b></div><div class="hb"><span>הכי גבוה</span><span></span><b>'+(ns.length?Math.max.apply(null,ns):"—")+'</b></div><ul class="txt">'+vals.map(function(o){return'<li>'+esc(o.v)+' <small>'+esc(o.x.name)+'</small></li>'}).join("")+'</ul>'}
+  return h+'<ul class="txt">'+vals.map(function(o){return'<li>'+esc(o.v)+'<br><small>'+esc(o.x.name)+'</small></li>'}).join("")+'</ul>';
+}
+function csv(){
+  var qs=D.survey,head=["שם","צד במשפחה","נכונות","סביבון","נקודות","מתי","ברכה"].concat(qs.map(function(q){return q.text}));
+  var rows=D.subs.map(function(x){var sv=J(x.survey);return[x.name,x.branch,x.trivia,x.dreidel,x.score,x.created_at,x.blessing].concat(qs.map(function(q){return sv[q.id]||""}))});
+  var t=[head].concat(rows).map(function(r){return r.map(function(c){return'"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv;charset=utf-8"}));a.download="hanukkah-"+D.season+".csv";document.body.appendChild(a);a.click();a.remove();
+}
+key?load():login();
+}
+</script>
+</body></html>

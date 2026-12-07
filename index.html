@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>חנוכה במשפחה</title><meta name="theme-color" content="#0a1a5c"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23f5b02e'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a family party on a winter night, warm, big, easy for grandma and a seven year old
+   IDEA: a hanukkiah on a window sill under the night sky; every right answer lights a candle
+   PICTURE: a drawn golden hanukkiah with glowing flames, moon and stars, always on screen
+   COLOUR/TYPE: royal night blue, flame gold, cream paper cards; Suez One titles, Rubik body
+   LAYOUT: night sky and sill on top, one floating paper card below, big thumb-sized targets */
+:root{--n1:#071447;--n2:#0f2a86;--n3:#2147d6;--gold:#f5b02e;--gold2:#ffd97a;--paper:#fffdf8;--ink:#121a45;--mut:#5a628a;--line:#e8e3d2;--soft:#eef1fd;--ok:#12805a;--okbg:#e3f6ed;--bad:#c23a3a;--badbg:#fdeaea}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--n1);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;background-color:var(--n1);background-image:linear-gradient(180deg,#0e2a8f 0,#0a1c63 380px,#071447 100%)}
+h1,h2,h3{font-family:"Suez One",Rubik,serif;font-weight:400;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.stars,.stars::after{position:fixed;inset:0;pointer-events:none;background-repeat:no-repeat;z-index:0}
+.stars{background-image:radial-gradient(1.5px 1.5px at 8% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 34%,#fffc,transparent),radial-gradient(2px 2px at 36% 8%,#fff,transparent),radial-gradient(1px 1px at 52% 22%,#fffa,transparent),radial-gradient(1.5px 1.5px at 68% 14%,#fff,transparent),radial-gradient(1px 1px at 82% 30%,#fffc,transparent),radial-gradient(2px 2px at 92% 10%,#fff,transparent),radial-gradient(1px 1px at 14% 62%,#fff8,transparent),radial-gradient(1.5px 1.5px at 88% 58%,#fffa,transparent),radial-gradient(1px 1px at 46% 74%,#fff8,transparent);animation:tw 5s ease-in-out infinite alternate}
+.stars::after{content:"";background-image:radial-gradient(1px 1px at 15% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 18%,#fffc,transparent),radial-gradient(1px 1px at 44% 40%,#fff,transparent),radial-gradient(2px 2px at 60% 6%,#fffd,transparent),radial-gradient(1px 1px at 76% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 95% 36%,#fffc,transparent),radial-gradient(1px 1px at 5% 48%,#fff8,transparent),radial-gradient(1px 1px at 70% 70%,#fff8,transparent);animation:tw 7s ease-in-out -2.5s infinite alternate}
+@keyframes tw{from{opacity:.4}to{opacity:1}}
+.hero{position:relative;z-index:1;color:#fff;text-align:center;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px) 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:0 auto;text-align:start}
+.top h1{font-size:clamp(26px,6.4vw,42px);line-height:1.05;text-shadow:0 2px 16px #0009}
+.sub{color:#cdd6ff;font-size:15px;margin-top:3px}
+.pill{display:flex;align-items:baseline;gap:8px;white-space:nowrap;background:#ffffff1f;border:1px solid #ffffff44;border-radius:99px;padding:7px 16px;backdrop-filter:blur(6px);font-size:15px}
+.pill b{font:400 26px/1 "Suez One",serif;color:var(--gold2)}
+.pill b.bump{animation:bump .45s}
+@keyframes bump{50%{transform:scale(1.4)}}
+.moon{position:absolute;left:5%;top:84px;width:52px;filter:drop-shadow(0 0 16px #fff4d099)}
+.stage{position:relative;max-width:720px;margin:0 auto}
+.mag{position:absolute;left:50%;top:6px;width:min(300px,78vw);transform:translateX(-50%);opacity:.09;pointer-events:none}
+.stage::after{content:"";position:absolute;left:50%;bottom:-8px;width:min(560px,100%);height:90px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,#ffcf6ab3,transparent 70%);opacity:calc(var(--lit,0)/9);transition:opacity .7s;pointer-events:none}
+#men{position:relative;z-index:1;display:block;width:100%;max-width:450px;height:auto;margin:10px auto 0;overflow:visible;transition:max-width .4s}
+body.play #men{max-width:300px}
+body.play .mag,body.play .moon{display:none}
+.sill{position:relative;z-index:2;height:20px;background:linear-gradient(180deg,#f1e8cf,#cdc19e 55%,#a99d7b);box-shadow:0 14px 26px -8px #000a}
+.fl{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .4s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.fl.on{opacity:1;transform:scale(1)}
+.fl.on .fm{transform-box:fill-box;transform-origin:50% 100%;animation:fk 1.3s ease-in-out infinite alternate}
+@keyframes fk{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.93,1.08) rotate(2deg)}100%{transform:scale(1.04,.95) rotate(-1deg)}}
+.kk{transition:opacity .4s}.kk.off{opacity:.22}
+.sp{position:fixed;z-index:50;width:7px;height:7px;margin:-3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold);pointer-events:none;animation:spk .8s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.cf{position:fixed;top:-16px;z-index:40;width:9px;height:15px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
+main{position:relative;z-index:1;padding:26px max(4vw,14px) calc(52px + env(safe-area-inset-bottom))}
+</style>
+<style>
+.card{max-width:620px;margin:0 auto 18px;background:var(--paper);border-radius:28px;padding:clamp(22px,5vw,36px);box-shadow:0 26px 60px -26px #000d,0 0 0 1px #ffffff26;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.card h2{font-size:clamp(26px,6vw,34px);line-height:1.15;margin-bottom:10px}
+.mut{color:var(--mut)}
+.fld{display:block;margin-top:18px;font-weight:500}
+input[type=text],input:not([type]),textarea{display:block;width:100%;margin-top:7px;padding:14px 16px;font-size:17px;border:2px solid var(--line);border-radius:14px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--n3);box-shadow:0 0 0 4px #2147d633}
+button:focus-visible,a:focus-visible{outline:3px solid var(--n3);outline-offset:3px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:22px;padding:8px 18px;border:0;border-radius:18px;background:linear-gradient(180deg,#ffd266,#f2a91d);color:#2b1c00;font:700 19px Rubik,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #b97d0f,0 16px 24px -12px #b97d0f;transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b97d0f}
+.go:disabled{opacity:.55;filter:grayscale(.5);cursor:default}
+.go.sec{background:#fff;color:var(--n2);box-shadow:inset 0 0 0 2px #d3daf7}
+.go.sec:active{transform:none}
+.go.wa{background:linear-gradient(180deg,#3ed879,#1fa856);color:#fff;box-shadow:0 6px 0 #14783c,0 16px 24px -12px #14783c}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.fact{background:var(--soft);border-radius:16px;padding:12px 6px;text-align:center}
+.fact b{display:block;font:400 28px/1.1 "Suez One",serif;color:var(--n2)}
+.fact span{font-size:13px;color:var(--mut)}
+.resume{background:var(--soft);border-radius:18px;padding:16px;margin:18px 0 4px}
+.resume p{margin:0}.resume .go{margin-top:12px}
+.nt{text-align:center}
+.num{width:116px;height:116px;margin:4px auto 16px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#ffeaa9,#f2a91d);color:#2b1c00;font:400 66px/1 "Suez One",serif;box-shadow:0 0 0 8px #f5b02e33,0 16px 30px -12px #b97d0f}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:15px;color:var(--mut)}
+.lv{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:700;font-size:14px}
+.nt .lv{margin-bottom:12px}
+.lv1{background:#dcf3e6;color:#0f6b44}.lv2{background:#fff0cb;color:#7a4f00}.lv3{background:#fde0e0;color:#9e2222}
+.q{font-size:clamp(24px,5.6vw,30px)!important;line-height:1.25!important;margin:6px 0 20px!important}
+.opts{display:grid;gap:11px}
+.opt{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 16px;text-align:start;border:2px solid var(--line);border-radius:18px;background:#fff;font:500 18px/1.3 Rubik,sans-serif;color:var(--ink);cursor:pointer;transition:transform .1s,border-color .15s,background .15s}
+.opt:hover{border-color:#b9c4f5}.opt:active{transform:scale(.985)}
+.opt i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--n2);font:400 18px "Suez One",serif;font-style:normal}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:pop .4s}
+.opt.ok i{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg);animation:shake .4s}
+.opt.no i{background:var(--bad);color:#fff}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{20%{transform:translateX(7px)}40%{transform:translateX(-7px)}60%{transform:translateX(4px)}80%{transform:translateX(-3px)}}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.dots{display:flex;gap:7px}.dots b{width:13px;height:13px;border-radius:50%;background:#e1e4f4}
+.dots b.r{background:var(--ok)}.dots b.w{background:var(--bad)}.dots b.c{background:var(--n3);box-shadow:0 0 0 4px #2147d630}
+.tot{font-size:14px;color:var(--mut)}
+.gbar{height:6px;border-radius:9px;background:#ebecf7;margin-top:10px;overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold),#ffcf5a)}
+.msg{min-height:30px;margin-top:12px;font-weight:700}.msg.c{text-align:center}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.leg span{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:8px 12px;font-size:15px}
+.leg b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--n2);color:#fff;font:400 17px "Suez One",serif}
+.dstage{display:flex;justify-content:center;margin:8px 0 2px;min-height:222px}
+#dr{width:150px;height:214px;overflow:visible;transform-origin:50% 94%;filter:drop-shadow(0 16px 12px #1a35a855)}
+#drg{transform-box:fill-box;transform-origin:50% 50%}
+#dr.spinning #drg{animation:turn .26s linear infinite}
+#dr.settle{animation:wob .9s ease-out}
+@keyframes turn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.1)}}
+@keyframes wob{0%{transform:rotate(-10deg)}25%{transform:rotate(7deg)}50%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.res{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;min-height:46px}
+.rc{display:flex;align-items:center;gap:8px;background:#fff4d2;border:2px solid #f6d27a;border-radius:99px;padding:4px 14px 4px 6px;font-weight:700}
+.rc b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--n2);color:#fff;font:400 17px "Suez One",serif}
+.sq{margin-top:24px}
+.ql{display:flex;gap:10px;align-items:baseline;margin:0 0 10px;font-weight:700;font-size:18px}
+.ql em{flex:none;font:400 15px "Suez One",serif;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--n2);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill2{min-height:48px;padding:10px 18px;border:2px solid var(--line);border-radius:99px;background:#fff;font:500 17px Rubik,sans-serif;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.pill2.on{border-color:var(--n3);background:var(--n3);color:#fff}
+.step{direction:ltr;display:flex;align-items:center;gap:12px}
+.step button{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #d3daf7;background:#fff;color:var(--n2);font-size:28px;line-height:1;cursor:pointer}
+.step button:active{background:var(--soft)}
+.step input{margin:0;text-align:center;font-weight:700;font-size:22px;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip2{padding:8px 14px;border:2px dashed #d3daf7;border-radius:99px;background:transparent;font:500 15px Rubik,sans-serif;color:var(--n2);cursor:pointer}
+.chip2:active{background:var(--soft)}
+.err{color:var(--bad);font-weight:700;margin-top:12px}
+.fin{text-align:center}
+.ring{width:176px;height:176px;margin:6px auto 22px;border-radius:50%;display:grid;place-content:center;background:radial-gradient(circle at 50% 28%,#fff,#fff6d8);box-shadow:0 0 0 6px #fff,0 0 0 13px var(--gold),0 22px 40px -14px #b97d0f}
+.ring b{font:400 66px/1 "Suez One",serif;color:var(--n2)}.ring span{color:var(--mut);font-size:15px}
+.rank{margin:0;font-size:19px}.rank b{font:400 28px "Suez One",serif;color:var(--n2)}
+.board{list-style:none;padding:0;margin:12px 0 0}
+.board li{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid var(--line)}
+.board li.me{background:var(--soft);border-radius:14px;border-bottom-color:transparent}
+.m{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--n2);font:400 17px "Suez One",serif;font-style:normal}
+.m1{background:linear-gradient(#ffe08a,#f2a91d);color:#3b2600}.m2{background:linear-gradient(#f4f6fc,#c3cadf);color:#2a3050}.m3{background:linear-gradient(#f0c196,#c98a52);color:#3b2000}
+.board .n{flex:1;font-weight:500}.board .n small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.board b{font:400 22px "Suez One",serif;color:var(--n2);white-space:nowrap}
+.board .you{font-size:12px;background:var(--n3);color:#fff;border-radius:99px;padding:1px 9px;margin-inline-start:8px;font-weight:400}
+@media(max-width:380px){.top h1{font-size:25px}.pill{padding:6px 12px}.opt{font-size:17px}}
+</style>
+<div class="stars" aria-hidden="true"></div>
+<header class="hero" id="hero">
+  <div class="top"><div><h1>חנוכה במשפחה</h1><div class="sub" id="yr">משחק לכל המשפחה</div></div><div class="pill"><b id="sc">0</b>נקודות</div></div>
+  <svg class="moon" viewBox="0 0 60 60" aria-hidden="true"><path d="M40 6a26 26 0 1 0 14 40 21 21 0 0 1-14-40z" fill="#fff4d0"/></svg>
+  <div class="stage">
+    <svg class="mag" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 94 82H6Z M50 94 6 18h88Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <svg id="men" viewBox="0 0 360 232" role="img" aria-label="חנוכייה"></svg>
+  </div>
+</header>
+<div class="sill"></div>
+<main id="app"><section class="card"><h2>טוען...</h2></section></main>
+
+<script>
+{
+var E=[
+["כמה נרות יש בחנוכייה, כולל השמש?",["9","8","7","10"]],
+["מה כתוב על הסביבון בארץ ישראל?",["נ ג ה פ","נ ג ה ש","א ב ג ד","ח נ כ ה"]],
+["מה אוכלים בחנוכה?",["סופגניות","מצות","אוזני המן","תפוח בדבש"]],
+["איך קוראים לנר שמדליק את כל הנרות?",["שמש","מלך","מדליק","גפרור"]],
+["מי היו הגיבורים של סיפור חנוכה?",["המכבים","הפלשתים","הפרעונים","הרומאים"]],
+["מה מצאו במקדש שהספיק לשמונה ימים?",["פך שמן","שק קמח","כד מים","קופסת גפרורים"]]
+],M=[
+["באיזה תאריך עברי מתחיל חנוכה?",["כ״ה בכסלו","כ״ה בטבת","ט״ו בכסלו","א׳ בטבת"]],
+["מי עמד בראש המרד אחרי מות מתתיהו?",["יהודה המכבי","יונתן","שמעון","יוחנן"]],
+["באיזה מקום התחיל המרד?",["מודיעין","ירושלים","בית לחם","חברון"]],
+["כמה נרות מדליקים בכל החג, כולל השמש בכל ערב?",["44","36","40","52"]],
+["לכמה זמן היה אמור להספיק פך השמן שנמצא?",["יום אחד","שלושה ימים","שבוע","שמונה ימים"]],
+["מה מוסיפים לתפילה ולברכת המזון בחנוכה?",["על הניסים","יעלה ויבוא","עננו","משיב הרוח"]],
+["איך נקרא היום השמיני של חנוכה?",["זאת חנוכה","שושן חנוכה","חנוכה רבה","מוצאי חנוכה"]],
+["איך נקראה המשפחה של מתתיהו?",["החשמונאים","האיסיים","הצדוקים","הפרושים"]],
+["מאיזה צד מוסיפים נר חדש בכל ערב, כשעומדים מול החנוכייה?",["משמאל","מימין","באמצע","לא משנה"]],
+["איזה שיר שרים אחרי הדלקת הנרות?",["מעוז צור","דיינו","שושנת יעקב","ירושלים של זהב"]],
+["מה פירוש האותיות נ ג ה פ?",["נס גדול היה פה","נר גדול הדליקו פה","נשיר גם הלילה פה","נגיע גם הביתה פה"]],
+["איזו אות מופיעה על סביבון בחוץ לארץ במקום פ?",["ש","ת","ק","מ"]],
+["נגד איזה מלך פרץ מרד החשמונאים?",["אנטיוכוס הרביעי","אלכסנדר מוקדון","תלמי הראשון","דריווש"]],
+["מה פירוש השם חנוכה?",["חנוכת המקדש מחדש","ניצחון במלחמה","אור גדול","ימי מנוחה"]],
+["איזו גיבורה קשורה במסורת לחג החנוכה?",["יהודית","דבורה","אסתר","יעל"]]
+],X=[
+["בערך באיזו שנה טוהר המקדש?",["164 לפנה״ס","70 לספירה","586 לפנה״ס","1 לספירה"]],
+["באיזה ספר מסופר על מרד החשמונאים?",["ספר מקבים","ספר דניאל","ספר עזרא","ספר נחמיה"]],
+["מה היה הכינוי של אנטיוכוס הרביעי?",["אפיפנס","הגדול","סוטר","ניקטור"]],
+["איזה מבני מתתיהו נהרג כשפיל קרב נפל עליו?",["אלעזר","יונתן","שמעון","יוחנן"]],
+["איזה מבני מתתיהו נעשה לנשיא ולכהן גדול, ואיתו התחילה עצמאות החשמונאים?",["שמעון","יהודה","אלעזר","יוחנן"]],
+["כמה בנים היו למתתיהו?",["חמישה","שלושה","שבעה","שנים עשר"]],
+["לפי אחד ההסברים, מאיזו מילה בא הכינוי ׳מכבי׳?",["מקבת (פטיש)","מכבה (כיבוי)","מכה","מגן"]],
+["לפי בית שמאי, כמה נרות מדליקים בלילה הראשון?",["8","1","2","9"]],
+["באיזו מסכת בתלמוד מסופר נס פך השמן?",["שבת","ברכות","מגילה","פסחים"]],
+["לפי התלמוד, עד מתי מצווה להדליק נר חנוכה?",["עד שתכלה רגל מן השוק","עד חצות","עד הזריחה","עד שיוצאים כוכבים"]],
+["מעל איזה גובה חנוכייה פסולה לפי התלמוד?",["20 אמה","10 טפחים","3 אמות","100 אמה"]],
+["באיזו ממלכה שלטו היוונים שנגדם מרדו החשמונאים?",["הממלכה הסלאוקית","הממלכה התלמית","האימפריה הרומית","האימפריה הפרסית"]],
+["כמה ברכות מברכים בהדלקה בלילה הראשון?",["3","2","1","4"]],
+["איזה מזמור תהילים נוהגים לומר בחנוכה (׳מזמור שיר חנוכת הבית׳)?",["ל׳","כ״ג","צ״א","קכ״א"]],
+["כמה קנים היו למנורה שבבית המקדש?",["7","8","9","6"]]
+];
+
+
+var DEF=[{id:"q1",type:"choice",text:"מה עדיף?",options:["סופגניה","לביבה","שתיהן, ברור"]},{id:"q4",type:"text",text:"מה הזיכרון הכי יפה שלך מחנוכה במשפחה?"}];
+var DR=[["נ",0,"נ, כלום","0","כלום"],["ג",20,"ג, 20 מטבעות!","20","20 מטבעות"],["ה",10,"ה, 10 מטבעות","10","10 מטבעות"],["פ",-5,"פ, משלמים 5","‎−5","משלמים 5"]];
+var WISH=["חג אורים שמח לכולם!","שנהיה בריאים ושמחים, ביחד","נר קטן דוחה הרבה חושך","אוהבים אתכם מאוד"];
+var API=/github\.io$/.test(location.hostname)?"https://hanukkah.naftalibarber.workers.dev":"";
+var L=[8,7,6,5,3,2,1,0],app=document.getElementById("app"),hero=document.getElementById("hero"),CFG={season:null,survey:DEF},S,lastSc=-1,RM=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function heb(y){var n=(y+3761)%1000,s="",H=["","ק","ר","ש","ת"],T=["","י","כ","ל","מ","נ","ס","ע","פ","צ"],O=["","א","ב","ג","ד","ה","ו","ז","ח","ט"];while(n>=400){s+="ת";n-=400}s+=H[Math.floor(n/100)];n%=100;if(n===15){s+="טו";n=0}else if(n===16){s+="טז";n=0}s+=T[Math.floor(n/10)]+O[n%10];return s.length>1?s.slice(0,-1)+"״"+s.slice(-1):s+"׳"}
+function dscore(){return Math.max(0,S.coins)}
+function total(){return S.ok*10+dscore()}
+function setScore(){var el=document.getElementById("sc"),v=total();el.textContent=v;if(v!==lastSc&&lastSc>=0){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}lastSc=v}
+
+function drawMen(){
+  var s='<defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="232"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#e7ae3f"/><stop offset="1" stop-color="#a8741f"/></linearGradient>'+
+  '<linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#dfe6ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cdd7fb"/></linearGradient>'+
+  '<linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".55" stop-color="#ffb62a"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>'+
+  '<radialGradient id="gl"><stop offset="0" stop-color="#ffd978" stop-opacity=".8"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient></defs>';
+  s+='<path d="M112 232c8-18 30-26 52-28h32c22 2 44 10 52 28z" fill="url(#gg)"/><rect x="171" y="114" width="18" height="96" rx="7" fill="url(#gg)"/><circle cx="180" cy="168" r="11" fill="url(#gg)"/><circle cx="180" cy="196" r="8" fill="url(#gg)"/>';
+  for(var k=1;k<=4;k++){var y0=162+k*9,d=k*36;
+    s+='<path d="M180 '+y0+'C'+(180-d)+' '+y0+' '+(180-d)+' '+(y0-24)+' '+(180-d)+' 138" fill="none" stroke="url(#gg)" stroke-width="7" stroke-linecap="round"/>';
+    s+='<path d="M180 '+y0+'C'+(180+d)+' '+y0+' '+(180+d)+' '+(y0-24)+' '+(180+d)+' 138" fill="none" stroke="url(#gg)" stroke-width="7" stroke-linecap="round"/>';
+  }
+  for(var i=0;i<9;i++){var x=36+i*36,sh=i===4,ct=sh?62:84,cb=sh?114:136,cy=sh?112:134;
+    s+='<g class="kk" id="k'+i+'"><path d="M'+(x-12)+' '+cy+'h24l-5 15h-14z" fill="url(#gg)"/><rect x="'+(x-5)+'" y="'+ct+'" width="10" height="'+(cb-ct)+'" rx="2.5" fill="url(#cg)"/><rect x="'+(x-.8)+'" y="'+(ct-5)+'" width="1.6" height="6" fill="#3a2a10"/></g>';
+    s+='<g transform="translate('+x+' '+(ct-4)+')"><g class="fl" id="f'+i+'"><circle cx="0" cy="-14" r="28" fill="url(#gl)"/><path class="fm" d="M0 -30C9 -17 9 -5 0 1C-9 -5 -9 -17 0 -30Z" fill="url(#fg)"/><path d="M0 -17C4 -11 4 -5 0 0C-4 -5 -4 -11 0 -17Z" fill="#fff8d6"/></g></g>';
+  }
+  document.getElementById("men").innerHTML=s;
+}
+var NN=["הראשון","השני","השלישי","הרביעי","החמישי","השישי","השביעי","השמיני"];
+function nightOf(i){var n=1;while(n*(n+1)/2<=i&&n<8)n++;return n}
+function lvl(n){return n<=3?"קל":n<=6?"בינוני":"קשה"}
+function lvc(n){return n<=3?1:n<=6?2:3}
+function skey(){return"hk-"+CFG.season}
+function save(){try{localStorage.setItem(skey(),JSON.stringify(S))}catch(e){}}
+function forget(){try{localStorage.removeItem(skey())}catch(e){}}
+function nightOk(n){var a=n*(n-1)/2,c=0;for(var j=a;j<Math.min(S.ans.length,a+n);j++)if(S.ans[j].ok)c++;return c}
+function light(n,lit,sham){for(var k=0;k<8;k++){document.getElementById("f"+L[k]).classList.toggle("on",k<lit);document.getElementById("k"+L[k]).classList.toggle("off",k>=n)}document.getElementById("f4").classList.toggle("on",!!sham);hero.style.setProperty("--lit",lit+(sham?1:0))}
+function spark(i){if(RM)return;var r=document.getElementById("f"+i).getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.4;
+  for(var k=0;k<12;k++){var e=document.createElement("span"),a=Math.PI*2*k/12+Math.random()*.5,d=26+Math.random()*34;e.className="sp";e.style.cssText="left:"+x+"px;top:"+y+"px;--dx:"+(Math.cos(a)*d)+"px;--dy:"+(Math.sin(a)*d)+"px";document.body.appendChild(e);setTimeout(function(n){return function(){n.remove()}}(e),900)}}
+function confetti(){if(RM)return;var C=["#f5b02e","#ffd97a","#fff","#2147d6","#7aa0ff"];for(var k=0;k<44;k++){var e=document.createElement("span");e.className="cf";e.style.cssText="left:"+(Math.random()*100)+"vw;background:"+C[k%5]+";animation-duration:"+(2.4+Math.random()*2)+"s;animation-delay:"+(Math.random()*.9)+"s";document.body.appendChild(e);setTimeout(function(n){return function(){n.remove()}}(e),5600)}}
+function play(on){document.body.classList.toggle("play",on)}
+
+function reset(){S={name:"",branch:"",qs:[],i:0,ok:0,coins:0,spins:[],sv:{},ans:[],bless:"",ph:"n"};light(8,0,false);setScore()}
+function go(){if(S.ph==="q"||S.ph==="n"){var n=nightOf(S.i);light(n,nightOk(n),true)}else light(8,nightOk(8),true);play(true);setScore();({n:intro,q:ask,dr:dreidel,sv:survey,bl:blessing})[S.ph]();scrollTo(0,0)}
+
+function start(){
+  reset();play(false);
+  var sv=null;try{sv=JSON.parse(localStorage.getItem(skey())||"null")}catch(e){}
+  var where=sv&&sv.name?(sv.i<36?"הלילה "+NN[nightOf(sv.i)-1]+", "+sv.i+" מתוך 36 שאלות":"אחרי השאלות"):"";
+  app.innerHTML='<section class="card"><h2>ברוכים הבאים למשחק החנוכה</h2><p class="mut" style="margin:0">בכל לילה עוד נר, ובכל תשובה נכונה הנר נדלק. השאלות מתקשות ככל שהחג מתקדם.</p>'+
+  '<div class="facts"><div class="fact"><b>8</b><span>לילות</span></div><div class="fact"><b>36</b><span>שאלות</span></div><div class="fact"><b>3</b><span>רמות קושי</span></div></div>'+
+  (where?'<div class="resume"><p><b>'+esc(sv.name)+'</b>, עצרת באמצע ('+where+').</p><button class="go" id="rs">להמשיך מאיפה שעצרתי</button><p class="mut" style="margin:14px 0 0">או משחק חדש:</p></div>':'')+
+  '<form id="f"><label class="fld" for="nm">השם שלך<input id="nm" required maxlength="40" autocomplete="given-name"></label>'+
+  '<label class="fld" for="br">מאיזה צד במשפחה? <span class="mut">(לא חובה)</span><input id="br" maxlength="40" placeholder="למשל: הצד של אבא"></label>'+
+  '<button class="go">מדליקים את השמש</button></form></section>';
+  if(where)document.getElementById("rs").addEventListener("click",function(){S=sv;go()});
+  document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+    var nm=document.getElementById("nm").value.trim();if(!nm)return;var br=document.getElementById("br").value.trim();reset();
+    S.name=nm;S.branch=br;
+    S.qs=shuf(E).concat(shuf(M),shuf(X)).map(function(q){return{t:q[0],c:q[1][0],o:shuf(q[1])}});
+    go()});
+}
+
+function intro(){
+  var n=nightOf(S.i);S.ph="n";save();light(n,0,true);
+  app.innerHTML='<section class="card nt"><span class="lv lv'+lvc(n)+'">'+lvl(n)+'</span><div class="num" aria-hidden="true">'+n+'</div><h2>הלילה '+NN[n-1]+' של חנוכה</h2>'+
+  (n>1?'<p class="mut" style="margin:0 0 8px">בלילה '+NN[n-2]+': '+nightOk(n-1)+' מתוך '+(n-1)+' נכונות</p>':'')+
+  '<p style="margin:0">'+(n===1?'שאלה אחת':n+' שאלות')+' הלילה. כל תשובה נכונה מדליקה נר.</p>'+
+  (n===4?'<p style="margin:10px 0 0"><b>מכאן השאלות בינוניות.</b></p>':n===7?'<p style="margin:10px 0 0"><b>מכאן השאלות קשות. בהצלחה!</b></p>':'')+
+  '<button class="go" id="ln">מדליקים</button></section>';
+  document.getElementById("ln").addEventListener("click",function(){S.ph="q";save();ask()});
+}
+
+function ask(){
+  var n=nightOf(S.i),a=n*(n-1)/2,q=S.qs[S.i],dots="";
+  for(var k=0;k<n;k++){var j=a+k,c=j<S.i?(S.ans[j].ok?"r":"w"):(j===S.i?"c":"");dots+='<b class="'+c+'"></b>'}
+  light(n,nightOk(n),true);
+  app.innerHTML='<section class="card"><div class="meta"><span class="lv lv'+lvc(n)+'">'+lvl(n)+'</span><span>הלילה '+NN[n-1]+' · שאלה '+(S.i-a+1)+' מתוך '+n+'</span></div><h2 class="q">'+esc(q.t)+'</h2><div class="opts">'+
+  q.o.map(function(o,i){return'<button class="opt" data-i="'+i+'"><i>'+"אבגד".charAt(i)+'</i><span>'+esc(o)+'</span></button>'}).join("")+
+  '</div><div class="msg" id="msg" aria-live="polite"></div><div class="foot"><div class="dots" aria-hidden="true">'+dots+'</div><span class="tot">'+(S.i+1)+' מתוך 36</span></div><div class="gbar"><i style="width:'+(S.i/36*100)+'%"></i></div></section>';
+  var bs=app.querySelectorAll(".opt"),done=false;
+  bs.forEach(function(b){b.addEventListener("click",function(){if(done)return;done=true;
+    var v=q.o[+b.dataset.i],right=v===q.c;
+    bs.forEach(function(x){if(q.o[+x.dataset.i]===q.c){x.classList.add("ok");x.firstChild.textContent="✓"}});
+    if(!right){b.classList.add("no");b.firstChild.textContent="✕"}
+    S.ans.push({q:q.t,a:v,ok:right});S.i++;
+    if(right){S.ok++;setScore()}
+    light(n,nightOk(n),true);
+    if(right)spark(L[nightOk(n)-1]);
+    var end=S.i===a+n;
+    if(S.i>=36)S.ph="dr";else if(end)S.ph="n";save();
+    document.getElementById("msg").textContent=(right?["נכון! נר נדלק","בול!","יפה מאוד!","כל הכבוד!"][S.i%4]:"כמעט. התשובה: "+q.c)+(end&&S.i<36?" · סוף הלילה "+NN[n-1]:"");
+    setTimeout(go,right?1100:1900)})});
+}
+
+function dreidel(){
+  S.ph="dr";save();
+  app.innerHTML='<section class="card"><h2>סביבון, סוב סוב סוב</h2><p class="mut" style="margin:0">'+(S.ok===36?"36 מתוך 36! ":"")+'שלושה סיבובים. הוא ייפול על:</p><div class="leg">'+DR.map(function(r){return'<span><b>'+r[0]+'</b>'+r[4]+'</span>'}).join("")+'</div>'+
+  '<div class="dstage"><svg id="dr" viewBox="0 0 140 200" aria-hidden="true"><defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#4a70f0"/><stop offset="1" stop-color="#1a35a8"/></linearGradient></defs><g id="drg"><rect x="64" y="2" width="12" height="34" rx="5" fill="#d9a43a"/><rect x="20" y="34" width="100" height="78" rx="14" fill="url(#dg)"/><rect x="28" y="42" width="16" height="62" rx="8" fill="#fff" opacity=".16"/><rect x="20" y="108" width="100" height="7" fill="#f2b630"/><path d="M22 115h96L76 186q-6 10-12 0z" fill="#1a35a8"/><text id="dl" x="70" y="96" text-anchor="middle" font-size="56" fill="#fff" font-family="Suez One,serif">נ</text></g></svg></div>'+
+  '<div class="msg c" id="msg" aria-live="polite"></div><div class="res" id="res"></div><button class="go" id="spin">סובבו!</button></section>';
+  var btn=document.getElementById("spin"),dr=document.getElementById("dr"),dl=document.getElementById("dl"),msg=document.getElementById("msg"),res=document.getElementById("res");
+  function shw(){res.innerHTML=S.spins.map(function(x){var r=DR.filter(function(d){return d[0]===x})[0];return'<span class="rc"><b>'+x+'</b>'+r[3]+'</span>'}).join("");if(S.spins.length>=3)btn.textContent="ממשיכים לשאלות המשפחה"}
+  shw();
+  btn.addEventListener("click",function(){
+    if(S.spins.length>=3){survey();return}
+    btn.disabled=true;msg.textContent="";dr.classList.remove("settle");dr.classList.add("spinning");
+    var k=0,iv=setInterval(function(){dl.textContent=DR[++k%4][0]},110);
+    setTimeout(function(){clearInterval(iv);dr.classList.remove("spinning");var r=DR[Math.floor(Math.random()*4)];dl.textContent=r[0];S.coins+=r[1];S.spins.push(r[0]);save();
+      void dr.getBoundingClientRect();dr.classList.add("settle");msg.textContent=r[2];setScore();btn.disabled=false;shw()},1800);
+  });
+}
+
+function survey(){
+  S.ph="sv";save();var qs=CFG.survey||[];if(!qs.length){blessing();return}
+  app.innerHTML='<section class="card"><h2>שאלות של המשפחה</h2><p class="mut" style="margin:0">אין תשובות נכונות, ענו מה שבא לכם. הכול לא חובה.</p>'+qs.map(function(q,qi){
+    var h='<div class="sq"><p class="ql" id="l'+qi+'"><em>'+(qi+1)+'</em><span>'+esc(q.text)+'</span></p>';
+    if(q.type==="choice")h+='<div class="pills" role="group" aria-labelledby="l'+qi+'">'+(q.options||[]).map(function(o,oi){return'<button class="pill2" data-q="'+qi+'" data-o="'+oi+'">'+esc(o)+'</button>'}).join("")+'</div>';
+    else if(q.type==="number")h+='<div class="step"><button type="button" data-st="'+qi+'" data-d="-1" aria-label="פחות">−</button><input type="number" inputmode="numeric" min="0" max="9999" placeholder="0" data-q="'+qi+'" aria-labelledby="l'+qi+'"><button type="button" data-st="'+qi+'" data-d="1" aria-label="יותר">+</button></div>';
+    else h+='<textarea maxlength="500" data-q="'+qi+'" aria-labelledby="l'+qi+'"></textarea>';
+    return h+'</div>'}).join("")+'<button class="go" id="nx">הלאה לברכה</button></section>';
+  app.querySelectorAll(".pill2").forEach(function(b){b.addEventListener("click",function(){
+    var q=qs[+b.dataset.q];app.querySelectorAll('.pill2[data-q="'+b.dataset.q+'"]').forEach(function(x){x.classList.toggle("on",x===b)});
+    S.sv[q.id]=q.options[+b.dataset.o]})});
+  app.querySelectorAll("[data-st]").forEach(function(b){b.addEventListener("click",function(){
+    var el=app.querySelector('input[data-q="'+b.dataset.st+'"]');el.value=Math.max(0,Math.min(9999,(parseInt(el.value,10)||0)+(+b.dataset.d)))})});
+  document.getElementById("nx").addEventListener("click",function(){
+    app.querySelectorAll("input[data-q],textarea[data-q]").forEach(function(el){var v=el.value.trim();if(v)S.sv[qs[+el.dataset.q].id]=v});
+    blessing()});
+}
+
+function blessing(){
+  S.ph="bl";save();
+  app.innerHTML='<section class="card"><h2>ברכה לחג</h2><p class="mut" style="margin:0">כמה מילים לכל המשפחה. אפשר לכתוב בעצמכם, ואפשר גם לדלג.</p><label class="fld" for="bl">הברכה שלך</label><textarea id="bl" maxlength="600" placeholder="חג שמח לכולם..."></textarea>'+
+  '<div class="chips">'+WISH.map(function(w,i){return'<button type="button" class="chip2" data-w="'+i+'">'+esc(w)+'</button>'}).join("")+'</div>'+
+  '<button class="go" id="snd">שולחים ומסיימים</button><div class="err" id="err" role="alert"></div></section>';
+  var ta=document.getElementById("bl"),b=document.getElementById("snd");
+  app.querySelectorAll("[data-w]").forEach(function(c){c.addEventListener("click",function(){ta.value=(ta.value.trim()?ta.value.trim()+" ":"")+WISH[+c.dataset.w];ta.focus()})});
+  b.addEventListener("click",function(){
+    S.bless=ta.value.trim();b.disabled=true;b.textContent="שולחים...";document.getElementById("err").textContent="";
+    fetch(API+"/api/submit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:S.name,branch:S.branch,trivia:S.ok,dreidel:S.coins,survey:S.sv,blessing:S.bless,answers:S.ans})})
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(done)
+    .catch(function(){b.disabled=false;b.textContent="לנסות שוב";var t="חנוכה "+CFG.season+" - "+S.name+(S.branch?" ("+S.branch+")":"")+": "+total()+" נקודות, "+S.ok+"/36 נכונות"+(S.bless?"\nברכה: "+S.bless:"");
+      document.getElementById("err").innerHTML='השליחה לשרת לא הצליחה. ייתכן שהרשת שלכם חוסמת אותו. אפשר לנסות שוב, או לשלוח את התוצאה בוואטסאפ:<a class="go wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">שליחת התוצאה בוואטסאפ</a>'});
+  });
+}
+
+function done(r){
+  forget();play(false);light(8,8,true);scrollTo(0,0);confetti();
+  var wa="https://wa.me/?text="+encodeURIComponent("משחק החנוכה של המשפחה! תשחקו גם: "+location.origin+location.pathname);
+  app.innerHTML='<section class="card fin"><div class="ring"><b id="big">0</b><span>נקודות</span></div><h2>כל הכבוד, '+esc(S.name)+'!</h2><p class="rank">מקום <b>'+r.rank+'</b> מתוך '+r.count+'</p>'+
+  '<div class="facts"><div class="fact"><b>'+S.ok+'/36</b><span>תשובות נכונות</span></div><div class="fact"><b>'+dscore()+'</b><span>מטבעות סביבון</span></div><div class="fact"><b>8</b><span>נרות דולקים</span></div></div></section>'+
+  '<section class="card"><h2>טבלת המשפחה</h2><ol class="board" id="bd"><li class="mut">טוען...</li></ol>'+
+  '<a class="go wa" href="'+wa+'" target="_blank" rel="noopener">שלחו את המשחק בוואטסאפ למשפחה</a><button class="go sec" id="ag">שחקן הבא באותו טלפון</button></section>';
+  document.getElementById("ag").addEventListener("click",function(){start();scrollTo(0,0)});
+  var big=document.getElementById("big");
+  if(RM)big.textContent=r.score;else{var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1000);big.textContent=Math.round(r.score*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+  fetch(API+"/api/board?season="+r.season).then(function(x){return x.json()}).then(function(d){
+    var me=false;document.getElementById("bd").innerHTML=d.rows.map(function(x,i){var m=!me&&x.name===S.name&&x.score===r.score;if(m)me=true;
+      return'<li'+(m?' class="me"':'')+'><i class="m'+(i<3?' m'+(i+1):'')+'">'+(i+1)+'</i><span class="n">'+esc(x.name)+(m?'<span class="you">שלך</span>':'')+(x.branch?'<small>'+esc(x.branch)+'</small>':'')+'</span><b>'+x.score+'</b></li>'}).join("")||'<li class="mut">עוד אין שחקנים</li>'}).catch(function(){});
+}
+
+drawMen();reset();
+fetch(API+"/api/config").then(function(r){return r.json()}).then(function(c){CFG=c;document.getElementById("yr").textContent="חנוכה "+heb(c.season)+" · "+c.season}).catch(function(){CFG.season=new Date().getFullYear()}).then(start);
+}
+</script>
+</body></html>
